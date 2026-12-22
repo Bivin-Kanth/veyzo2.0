@@ -1,0 +1,50 @@
+VEYZO - React and Tailwind CSS version
+======================================
+
+First, extract the zip: right-click it, choose "Extract All", and open the "veyzo-react" folder.
+
+
+JUST TO LOOK AT IT (nothing to install)
+---------------------------------------
+Open the "dist" folder and double-click "index.html".
+Keep the internet on, because the Khand, Inter and Patrick Hand fonts come from Google Fonts.
+
+
+TO CHANGE THE CODE
+------------------
+1. Install Node.js once: go to https://nodejs.org and download the LTS version. Click Next until it finishes.
+2. Open the "veyzo-react" folder (the one with "package.json" in it).
+   Click the address bar at the top of the window, type  cmd  and press Enter.
+   A black window opens.
+3. The first time only, type this and press Enter. It downloads React and Tailwind and needs the internet:
+       npm install
+4. Every time you want to work on it, type:
+       npm run dev
+   The website opens in your browser. When you save a file, the page updates by itself.
+   To stop, press Ctrl + C in the black window.
+5. When you are happy with your changes, type this to refresh the "dist" folder:
+       npm run build
+
+Do not double-click the "index.html" that is outside "dist". It only works with "npm run dev".
+
+
+WHERE THINGS ARE
+----------------
+src/pages        one file for each page
+                   Welcome    landing page
+                   SignIn     sign in, create account, forgot password
+                   Gateway    "What brings you here today?" and My Queries
+                   Discovery  Need a Suggestion
+                   Review     Write a Review
+                   Account    profile, settings, notifications
+src/chat         the community chat
+src/components   pieces used on several pages (top bar, account menu, pop-up)
+src/lib          saved data and rules, kept apart from the screens so a mobile app can reuse them later
+src/index.css    the colors, fonts and page backgrounds; the colors are at the top
+src/assets       the smoke picture, the video and the headline font
+
+
+BEFORE GOING PUBLIC
+-------------------
+- The Brigends Expanded headline font is a personal-use demo. Buy its license first.
+- Sign in, the communities and the reviews are still simulated and saved only in the browser, as before.

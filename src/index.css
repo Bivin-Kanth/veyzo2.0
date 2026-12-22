@@ -1,0 +1,356 @@
+/* Tailwind without its reset ("preflight"): the pages were designed on the browser's own defaults. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+/* Brigends Expanded (demo) by Multype Studio. Free for personal use only: buy a license before Veyzo goes public. */
+@font-face {
+  font-family: 'Brigends Expanded';
+  src: url('./assets/brigends-expanded.woff2') format('woff2');
+}
+
+/* ---- Change the colors and fonts of the whole site here ---- */
+@theme {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-black: #000;
+  --color-jet: #0b0b0c; /* primary: page tops, headings, text */
+  --color-smoke: #8a8d93; /* secondary: smoke, icons, quiet details */
+  --color-cherry: #c8102e; /* tertiary: main buttons and highlights */
+  --color-cherry-deep: #a00c24;
+  --color-muted: #5e6167; /* darker smoke, readable as small text on white */
+  --color-mist: #c9cbcf; /* lighter smoke, readable as text on black */
+  --color-line: #dcdde0;
+  --color-pale: #f0f0f2;
+
+  --font-display: Khand, 'Arial Narrow', sans-serif; /* headings */
+  --font-label: Inter, system-ui, sans-serif; /* paragraphs, buttons, fields, small labels */
+  --font-headline: 'Brigends Expanded', Khand, 'Arial Narrow', sans-serif; /* the opening line of the landing page */
+  --font-hand: 'Patrick Hand', 'Comic Sans MS', cursive; /* paragraphs on the landing page */
+
+  --spacing: 4px;
+  --spacing-edge: clamp(10px, 2vw, 28px); /* space kept at the edges of the window */
+  --breakpoint-*: initial;
+  --breakpoint-xs: 601px;
+  --breakpoint-sm: 641px;
+  --breakpoint-md: 761px;
+  --breakpoint-lg: 901px;
+  --breakpoint-xl: 1000px;
+  --breakpoint-2xl: 1041px;
+
+  --default-transition-duration: 0.2s;
+  --default-transition-timing-function: ease;
+}
+
+@theme inline {
+  --background-image-cloud: url('./assets/smoke.webp');
+  --background-image-doodles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' fill='none' stroke='%230B0B0C' stroke-opacity='.055' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='22' y='18' width='20' height='36' rx='4'/%3E%3Cpath d='M30 48h4M95 30h34l3 32H92zM103 30a9 9 0 0 1 18 0M178 22l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1zM20 112h40v26H20zM14 144h52M108 118a17 17 0 0 1 34 0v14M108 118v14M104 126h8v14h-8zM138 126h8v14h-8zM176 108l14-8 14 8v18l-14 8-14-8zM176 108l14 8 14-8M190 116v18M26 186l14-8 6 6 6-6 14 8-7 11-6-3v20H39v-20l-6 3zM104 186h36a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4h-22l-9 8v-8h-5a4 4 0 0 1-4-4v-14a4 4 0 0 1 4-4zM176 184h24v16h-24zM200 188h5v8h-5zM181 188v8M186 188v8'/%3E%3C/svg%3E");
+}
+
+@custom-variant hover (&:hover);
+@custom-variant can-hover (@media (hover: hover));
+@custom-variant no-hover (@media (hover: none));
+
+/* ---- Page backgrounds: a black top that dissolves into smoke ---- */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    overflow-x: clip;
+    scroll-padding-top: 76px;
+    background: var(--color-pale);
+  }
+  body {
+    --sky: 400px; /* how far down the black goes before it turns to smoke */
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    margin: 0;
+    overflow-x: clip;
+    font-family: var(--font-label);
+    color: var(--color-jet);
+    -webkit-font-smoothing: antialiased;
+    background: linear-gradient(
+        180deg,
+        var(--color-jet) 0,
+        var(--color-jet) var(--sky),
+        #3a3b3f calc(var(--sky) + 90px),
+        var(--color-smoke) calc(var(--sky) + 170px),
+        #d9dadd calc(var(--sky) + 260px),
+        var(--color-pale) calc(var(--sky) + 340px)
+      )
+      no-repeat var(--color-pale);
+  }
+  body::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: calc(var(--sky) + 260px);
+    max-height: 100%;
+    pointer-events: none;
+    background: url('./assets/smoke.webp') center / max(120%, 900px) 100% no-repeat;
+    opacity: 0.36;
+    mask-image: linear-gradient(#000 70%, transparent);
+  }
+  #root {
+    display: contents;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  ::selection {
+    background: var(--color-cherry);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-cherry);
+    outline-offset: 3px;
+  }
+
+  .page-gateway {
+    --sky: 300px;
+  }
+  .page-account {
+    --sky: 320px;
+  }
+  .page-review {
+    --sky: 430px;
+  }
+  @media (max-width: 760px) {
+    .page-gateway {
+      --sky: 360px;
+    }
+    .page-review {
+      --sky: 480px;
+    }
+  }
+
+  /* Sign in: black all the way, with the smoke rising from the bottom */
+  .page-signin {
+    background: var(--color-jet);
+  }
+  .page-signin::before {
+    position: fixed;
+    inset: auto 0 0;
+    height: 78%;
+    max-height: none;
+    opacity: 0.5;
+    mask-image: linear-gradient(transparent, #000 45%);
+  }
+
+  /* An open chat fills the window and scrolls inside itself */
+  .chatting {
+    --sky: 55vh;
+    overflow: hidden;
+  }
+  @media (max-width: 760px) {
+    .chatting {
+      --sky: 480px;
+    }
+  }
+  @media (min-width: 601px) {
+    .chatting {
+      height: 100dvh;
+      min-height: 0;
+    }
+  }
+
+  /* Landing page: plain white, each section brings its own background */
+  html:has(.page-welcome) {
+    overflow-x: visible;
+    scroll-behavior: smooth;
+    scroll-padding-top: 56px;
+    background: none;
+  }
+  .page-welcome {
+    position: static;
+    isolation: auto;
+    display: block;
+    min-height: 0;
+    font-size: 17px;
+    line-height: 1.55;
+    background: #fff;
+  }
+  .page-welcome::before {
+    content: none;
+  }
+  .page-welcome * {
+    min-width: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html:has(.page-welcome) {
+      scroll-behavior: auto;
+    }
+    :is(.page-welcome, .page-gateway, .page-signin) :is(*, *::before, *::after) {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+/* ---- Animations ---- */
+@keyframes blurReveal {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes bob {
+  to {
+    transform: translateY(-16px) rotate(4deg);
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(5%);
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatAltA {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes floatAltB {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes floatMain {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) translateY(0);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(-6px);
+  }
+}
+
+@keyframes formSwap {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes markEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.86) rotate(-6deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes trailFlow {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
